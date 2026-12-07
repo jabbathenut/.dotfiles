@@ -40,10 +40,6 @@ local toggle_float = function()
   })
   return float:toggle()
 end
--- DAP: Evaluate expression in floating window
-local dap_evaluate = function()
-  dapui.eval(nil, { enter = true })
-end
 
 -- Toggle Diagnostics
 local toggle_diagnostics = function()
@@ -53,6 +49,43 @@ end
 -- Toggle Inlay Hints
 local toggle_inlay_hints = function()
   vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = 0 }), { bufnr = 0 })
+end
+
+-- DAP: Evaluate expression in floating window
+local dap_evaluate = function()
+  dapui.eval(nil, { enter = true })
+end
+
+-- DAP: Toggle C++ exception breakpoints (cpp_throw)
+local cpp_exceptions_enabled = false
+local toggle_cpp_exceptions = function()
+  cpp_exceptions_enabled = not cpp_exceptions_enabled
+  if cpp_exceptions_enabled then
+    dap.set_exception_breakpoints({ "cpp_throw" })
+    vim.notify("DAP: C++ Exception Breakpoints ON", vim.log.levels.INFO)
+  else
+    dap.set_exception_breakpoints({})
+    vim.notify("DAP: C++ Exception Breakpoints OFF", vim.log.levels.INFO)
+  end
+end
+
+-- DAP: Toggle only the active session's layout pair
+local toggle_dapui = function()
+  local session = dap.session()
+  if session then
+    if session.config.request == "launch" then
+      dapui.toggle({ layout = 5 })
+      dapui.toggle({ layout = 6 })
+      return
+    elseif session.config.name ~= "Attach to Maya" then
+      dapui.toggle({ layout = 3 })
+      dapui.toggle({ layout = 4 })
+      return
+    end
+  end
+  -- Default / "Attach to Maya"
+  dapui.toggle({ layout = 1 })
+  dapui.toggle({ layout = 2 })
 end
 
 --**************************************************
@@ -79,17 +112,32 @@ wk.add({
   -- Debugging
   { "<leader>d", group = "Debug" },
   { "<leader>db", dap.toggle_breakpoint, desc = "Toggle Breakpoint" },
+  {
+    "<leader>dB",
+    function()
+      dapui.float_element("breakpoints", { enter = true })
+    end,
+    desc = "Float Breakpoints",
+  },
   { "<leader>dc", dap.continue, desc = "Continue" },
   { "<leader>dd", dap.disconnect, desc = "Disconnect" },
-  { "<leader>de", dap_evaluate, desc = "Evaluate" },
+  { "<leader>de", dap_evaluate, desc = "Evaluate", mode = { "n", "v" } },
+  { "<leader>dE", toggle_cpp_exceptions, desc = "Toggle Exception Breakpoints" },
   { "<leader>di", dap.step_into, desc = "Step Into" },
   { "<leader>dl", dap.list_breakpoints, desc = "List Breakpoints" },
   { "<leader>do", dap.step_out, desc = "Step Out" },
   { "<leader>dp", dap.run_last, desc = "Run Last" },
   { "<leader>dr", dap.repl.open, desc = "REPL Open" },
   { "<leader>ds", dap.step_over, desc = "Step Over (Skip)" },
+  {
+    "<leader>dS",
+    function()
+      dapui.float_element("stacks", { enter = true })
+    end,
+    desc = "Float Stacks",
+  },
   { "<leader>dt", dap.terminate, desc = "Terminate Session" },
-  { "<leader>du", dap.toggle, desc = "Toggle UI" },
+  { "<leader>du", toggle_dapui, desc = "Toggle UI" },
   { "<leader>dx", dap.clear_breakpoints, desc = "Clear Breakpoints" },
 
   -- Find

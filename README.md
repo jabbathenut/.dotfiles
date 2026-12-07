@@ -1,5 +1,7 @@
 ## Neovim 0.12+ C/C++ and Python Development Environment (MacOS)
 
+This configuration includes features that accommodate Maya C++ and Python plugin development.
+
 ### Install Core Items
 
 #### Homebrew
@@ -278,6 +280,8 @@ Note: Markdown formatting and linting is designed to work hand-in-hand with Solo
 
 - codelldb (C/C++)
 - debugpy (Python)
+
+Debugging is set up to accommodate Maya C++ and Python plugin development, including Maya's Qt 6 binaries. There are a number of pretty printer formatters for both Maya and Qt. As well, the DAP UI provides layouts for three scenarios: Launch, Attach to Process and Attach to Maya.
 
 #### LSP-Related Plugins
 
