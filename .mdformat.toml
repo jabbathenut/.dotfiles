@@ -1,0 +1,54 @@
+# --- Core Formatting ---
+# Keep existing line breaks to prevent noisy Git diffs.
+# Change to an integer (e.g., 80 or 100) if hard-wrapped prose is preferred.
+wrap = "keep"
+
+# Use "1." for all ordered list items to keep Git diffs minimal when reordering.
+number = false
+
+# Standardize on Unix line endings.
+end_of_line = "lf"
+
+# --- Markdown Syntax Extensions ---
+# Strict GitHub Flavored Markdown profile (prevents Obsidian-only syntax from
+# sneaking into GitHub READMEs/docs even if mdformat-obsidian is installed):
+extensions = [
+  "gfm",
+  "frontmatter",
+  "footnote",
+  "gfm_alerts",
+  "simple_breaks",
+]
+
+# If a separate .mdformat.toml is placed inside a SoloMD vault (e.g., /Volumes/HQ),
+# swap the extensions list above for:
+# extensions = ["obsidian"]
+
+# --- Fenced Code Block Formatters ---
+# Runs installed plugins (e.g., mdformat-ruff, mdformat-beautysh, mdformat-config, mdformat-web).
+# C, C++, zsh and TypeScript blocks are intentionally omitted here so conform.nvim's `injected`
+# formatter handles them.
+codeformatters = [
+  "python",
+  "bash",
+  "sh",
+  "json",
+  "yaml",
+  "toml",
+  "javascript",
+  "html",
+  "css",
+]
+
+# --- Plugin Options (mdformat-gfm) ---
+# Pad table cells for clean alignment in Neovim and raw GitHub diffs.
+[plugin.tables]
+compact_tables = false
+
+# --- Excluded Paths (requires Python 3.13+) ---
+# Skip auto-generated files or SoloMD metadata folders if present.
+exclude = [
+  ".solomd/**",
+  "CHANGELOG.md",
+]
+
