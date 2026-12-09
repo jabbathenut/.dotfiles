@@ -215,8 +215,8 @@ d.listeners.before.attach.dapui_config = function(session)
   end
 end
 d.listeners.before.launch.dapui_config = function()
-  dui.open({ layout = 4 })
   dui.open({ layout = 5 })
+  dui.open({ layout = 6 })
 end
 d.listeners.before.event_terminated.dapui_config = function()
   dui.close()
